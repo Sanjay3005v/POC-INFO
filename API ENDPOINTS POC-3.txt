@@ -1,0 +1,796 @@
+Select a definition
+
+Pet Claims API v1
+
+PetClaims.Api | v1
+ 1.0.0 
+OAS 3.1
+/openapi/v1.json
+Servers
+
+http://localhost:5287/
+Claims
+
+
+POST
+/api/Claims
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "policyNumber": "string",
+  "treatmentDate": "2026-11-24T12:15:01.073Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "invoiceNumber": "string",
+  "documentName": "string"
+}
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.074Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.074Z",
+  "policyStartDate": "2026-11-24T12:15:01.074Z",
+  "policyEndDate": "2026-11-24T12:15:01.074Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.074Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+GET
+/api/Claims
+
+Parameters
+Try it out
+Name	Description
+Status
+string
+(query)
+Status
+FromDate
+string($date-time)
+(query)
+FromDate
+ToDate
+string($date-time)
+(query)
+ToDate
+MinAmount
+number | string($double)
+(query)
+MinAmount
+MaxAmount
+number | string($double)
+(query)
+MaxAmount
+PolicyNumber
+string
+(query)
+PolicyNumber
+Clinic
+string
+(query)
+Clinic
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+[
+  {
+    "claimNumber": "string",
+    "policyNumber": "string",
+    "petName": "string",
+    "petType": "string",
+    "breed": "string",
+    "treatmentDate": "2026-11-24T12:15:01.079Z",
+    "clinic": "string",
+    "diagnosis": "string",
+    "treatmentDescription": "string",
+    "claimedAmount": 0.1,
+    "approvedAmount": 0.1,
+    "invoiceNumber": "string",
+    "status": "string",
+    "createdDate": "2026-11-24T12:15:01.079Z",
+    "policyStartDate": "2026-11-24T12:15:01.079Z",
+    "policyEndDate": "2026-11-24T12:15:01.079Z",
+    "coverage": "string",
+    "annualLimit": 0.1,
+    "deductible": 0.1,
+    "reimbursementPercentage": 0.1,
+    "eligibleAmount": 0.1,
+    "remainingAnnualLimit": 0.1,
+    "decisionHistory": [
+      {
+        "decision": "string",
+        "decisionDate": "2026-11-24T12:15:01.080Z",
+        "reason": "string",
+        "approvedAmount": 0.1
+      }
+    ]
+  }
+]
+No links
+
+GET
+/api/Claims/{claimNumber}
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.083Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.083Z",
+  "policyStartDate": "2026-11-24T12:15:01.083Z",
+  "policyEndDate": "2026-11-24T12:15:01.083Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.083Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+PUT
+/api/Claims/{claimNumber}
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "treatmentDate": "2026-11-24T12:15:01.086Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "invoiceNumber": "string"
+}
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.087Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.087Z",
+  "policyStartDate": "2026-11-24T12:15:01.087Z",
+  "policyEndDate": "2026-11-24T12:15:01.087Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.087Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+POST
+/api/Claims/{claimNumber}/review
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.090Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.090Z",
+  "policyStartDate": "2026-11-24T12:15:01.090Z",
+  "policyEndDate": "2026-11-24T12:15:01.090Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.090Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+POST
+/api/Claims/{claimNumber}/approve
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "requestedApprovedAmount": 0.1,
+  "reason": "string"
+}
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.094Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.094Z",
+  "policyStartDate": "2026-11-24T12:15:01.094Z",
+  "policyEndDate": "2026-11-24T12:15:01.094Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.094Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+POST
+/api/Claims/{claimNumber}/reject
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "reason": "string"
+}
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.098Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.098Z",
+  "policyStartDate": "2026-11-24T12:15:01.098Z",
+  "policyEndDate": "2026-11-24T12:15:01.098Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.098Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+POST
+/api/Claims/{claimNumber}/more-information
+
+Parameters
+Try it out
+Name	Description
+claimNumber *
+string
+(path)
+claimNumber
+Request body
+
+application/json
+Example Value
+Schema
+{
+  "reason": "string"
+}
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "claimNumber": "string",
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "treatmentDate": "2026-11-24T12:15:01.102Z",
+  "clinic": "string",
+  "diagnosis": "string",
+  "treatmentDescription": "string",
+  "claimedAmount": 0.1,
+  "approvedAmount": 0.1,
+  "invoiceNumber": "string",
+  "status": "string",
+  "createdDate": "2026-11-24T12:15:01.102Z",
+  "policyStartDate": "2026-11-24T12:15:01.102Z",
+  "policyEndDate": "2026-11-24T12:15:01.102Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "eligibleAmount": 0.1,
+  "remainingAnnualLimit": 0.1,
+  "decisionHistory": [
+    {
+      "decision": "string",
+      "decisionDate": "2026-11-24T12:15:01.103Z",
+      "reason": "string",
+      "approvedAmount": 0.1
+    }
+  ]
+}
+No links
+
+GET
+/api/Claims/dashboard
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "submittedCount": 0,
+  "underReviewCount": 0,
+  "approvedCount": 0,
+  "partiallyApprovedCount": 0,
+  "rejectedCount": 0,
+  "moreInformationRequiredCount": 0,
+  "totalClaimedAmount": 0.1,
+  "totalApprovedAmount": 0.1
+}
+No links
+
+GET
+/api/Claims/reports/monthly
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+[
+  {
+    "year": 0,
+    "month": 0,
+    "monthName": "string",
+    "claimCount": 0,
+    "totalClaimedAmount": 0.1,
+    "totalApprovedAmount": 0.1,
+    "averageClaimAmount": 0.1
+  }
+]
+No links
+Excel
+
+
+POST
+/api/excel/claims/import
+
+Parameters
+Try it out
+No parameters
+
+Request body
+
+multipart/form-data
+file
+string($binary)
+Responses
+Code	Description	Links
+200	
+OK
+
+No links
+
+GET
+/api/excel/claims/export
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+OK
+
+No links
+Policies
+
+
+GET
+/api/Policies
+
+Parameters
+Try it out
+No parameters
+
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+[
+  {
+    "policyId": 0,
+    "policyNumber": "string",
+    "petName": "string",
+    "petType": "string",
+    "breed": "string",
+    "startDate": "2026-11-24T12:15:01.112Z",
+    "endDate": "2026-11-24T12:15:01.112Z",
+    "coverage": "string",
+    "annualLimit": 0.1,
+    "deductible": 0.1,
+    "reimbursementPercentage": 0.1,
+    "status": "string",
+    "claims": [
+      {
+        "claimId": 0,
+        "claimNumber": "string",
+        "policyId": 0,
+        "treatmentDate": "2026-11-24T12:15:01.112Z",
+        "clinic": "string",
+        "diagnosis": "string",
+        "treatmentDescription": "string",
+        "claimedAmount": 0.1,
+        "approvedAmount": 0.1,
+        "invoiceNumber": "string",
+        "status": "string",
+        "createdDate": "2026-11-24T12:15:01.112Z",
+        "policy": null,
+        "claimItems": [
+          {
+            "claimItemId": 0,
+            "claimId": 0,
+            "description": "string",
+            "amount": 0.1,
+            "eligible": true,
+            "claim": null
+          }
+        ],
+        "claimDecisions": [
+          {
+            "decisionId": 0,
+            "claimId": 0,
+            "decision": "string",
+            "decisionDate": "2026-11-24T12:15:01.112Z",
+            "reason": "string",
+            "approvedAmount": 0.1,
+            "claim": null
+          }
+        ],
+        "claimDocuments": [
+          {
+            "documentId": 0,
+            "claimId": 0,
+            "fileName": "string",
+            "documentType": "string",
+            "uploadedDate": "2026-11-24T12:15:01.112Z",
+            "claim": null
+          }
+        ]
+      }
+    ]
+  }
+]
+No links
+
+GET
+/api/Policies/{policyNumber}
+
+Parameters
+Try it out
+Name	Description
+policyNumber *
+string
+(path)
+policyNumber
+Responses
+Code	Description	Links
+200	
+OK
+
+Media type
+
+text/plain
+Controls Accept header.
+Example Value
+Schema
+{
+  "policyId": 0,
+  "policyNumber": "string",
+  "petName": "string",
+  "petType": "string",
+  "breed": "string",
+  "startDate": "2026-11-24T12:15:01.066Z",
+  "endDate": "2026-11-24T12:15:01.066Z",
+  "coverage": "string",
+  "annualLimit": 0.1,
+  "deductible": 0.1,
+  "reimbursementPercentage": 0.1,
+  "status": "string",
+  "claims": [
+    {
+      "claimId": 0,
+      "claimNumber": "string",
+      "policyId": 0,
+      "treatmentDate": "2026-11-24T12:15:01.066Z",
+      "clinic": "string",
+      "diagnosis": "string",
+      "treatmentDescription": "string",
+      "claimedAmount": 0.1,
+      "approvedAmount": 0.1,
+      "invoiceNumber": "string",
+      "status": "string",
+      "createdDate": "2026-11-24T12:15:01.066Z",
+      "policy": null,
+      "claimItems": [
+        {
+          "claimItemId": 0,
+          "claimId": 0,
+          "description": "string",
+          "amount": 0.1,
+          "eligible": true,
+          "claim": null
+        }
+      ],
+      "claimDecisions": [
+        {
+          "decisionId": 0,
+          "claimId": 0,
+          "decision": "string",
+          "decisionDate": "2026-11-24T12:15:01.066Z",
+          "reason": "string",
+          "approvedAmount": 0.1,
+          "claim": null
+        }
+      ],
+      "claimDocuments": [
+        {
+          "documentId": 0,
+          "claimId": 0,
+          "fileName": "string",
+          "documentType": "string",
+          "uploadedDate": "2026-11-24T12:15:01.066Z",
+          "claim": null
+        }
+      ]
+    }
+  ]
+}
+No links

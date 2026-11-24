@@ -1,0 +1,73 @@
+CREATE TABLE "Policies" (
+    "PolicyId" INTEGER NOT NULL CONSTRAINT "PK_Policies" PRIMARY KEY AUTOINCREMENT,
+    "Age" INTEGER NOT NULL,
+    "Breed" TEXT NOT NULL,
+    "CustomerEmail" TEXT NOT NULL,
+    "CustomerId" TEXT NOT NULL,
+    "CustomerName" TEXT NOT NULL,
+    "CustomerPhone" TEXT NOT NULL,
+    "EndDate" TEXT NOT NULL,
+    "PaymentFrequency" TEXT NOT NULL,
+    "PetId" TEXT NOT NULL,
+    "PetName" TEXT NOT NULL,
+    "PetType" TEXT NOT NULL,
+    "PolicyNumber" TEXT NULL,
+    "Premium" TEXT NOT NULL,
+    "QuoteId" TEXT NOT NULL,
+    "StartDate" TEXT NOT NULL,
+    "Status" TEXT NOT NULL
+)
+
+CREATE TABLE "PolicyCoverages" (
+    "PolicyCoverageId" INTEGER NOT NULL CONSTRAINT "PK_PolicyCoverages" PRIMARY KEY AUTOINCREMENT,
+    "PolicyId" INTEGER NOT NULL,
+    "CoverageType" TEXT NOT NULL,
+    "AnnualLimit" TEXT NOT NULL,
+    "Deductible" TEXT NOT NULL,
+    "ReimbursementPct" TEXT NOT NULL,
+    CONSTRAINT "FK_PolicyCoverages_Policies_PolicyId" FOREIGN KEY ("PolicyId") REFERENCES "Policies" ("PolicyId") ON DELETE CASCADE
+)
+
+CREATE TABLE "PolicyRenewals" (
+    "RenewalId" INTEGER NOT NULL CONSTRAINT "PK_PolicyRenewals" PRIMARY KEY AUTOINCREMENT,
+    "PolicyId" INTEGER NOT NULL,
+    "PreviousEndDate" TEXT NOT NULL,
+    "NewStartDate" TEXT NOT NULL,
+    "NewEndDate" TEXT NOT NULL,
+    "PreviousPremium" TEXT NOT NULL,
+    "NewPremium" TEXT NOT NULL,
+    "RenewalDate" TEXT NOT NULL,
+    CONSTRAINT "FK_PolicyRenewals_Policies_PolicyId" FOREIGN KEY ("PolicyId") REFERENCES "Policies" ("PolicyId") ON DELETE CASCADE
+)
+
+
+
+CREATE TABLE "PolicyTransactions" (
+    "TransactionId" INTEGER NOT NULL CONSTRAINT "PK_PolicyTransactions" PRIMARY KEY AUTOINCREMENT,
+    "PolicyId" INTEGER NOT NULL,
+    "TransactionType" TEXT NOT NULL,
+    "EffectiveDate" TEXT NOT NULL,
+    "Notes" TEXT NOT NULL,
+    CONSTRAINT "FK_PolicyTransactions_Policies_PolicyId" FOREIGN KEY ("PolicyId") REFERENCES "Policies" ("PolicyId") ON DELETE CASCADE
+)
+
+CREATE TABLE "Quotes" (
+    "QuoteId" TEXT NOT NULL CONSTRAINT "PK_Quotes" PRIMARY KEY,
+    "CustomerId" TEXT NOT NULL,
+    "CustomerName" TEXT NOT NULL,
+    "CustomerEmail" TEXT NOT NULL,
+    "CustomerPhone" TEXT NOT NULL,
+    "PetId" TEXT NOT NULL,
+    "PetName" TEXT NOT NULL,
+    "PetType" TEXT NOT NULL,
+    "Breed" TEXT NOT NULL,
+    "Age" INTEGER NOT NULL,
+    "AnnualPremium" TEXT NOT NULL,
+    "PaymentFrequency" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    "CoverageType" TEXT NOT NULL,
+    "AnnualLimit" TEXT NOT NULL,
+    "Deductible" TEXT NOT NULL,
+    "ReimbursementPct" TEXT NOT NULL
+)
+

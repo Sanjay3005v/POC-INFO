@@ -1,0 +1,56 @@
+CREATE TABLE "ClaimDecisions" (
+    "DecisionId" INTEGER NOT NULL CONSTRAINT "PK_ClaimDecisions" PRIMARY KEY AUTOINCREMENT,
+    "ClaimId" INTEGER NOT NULL,
+    "Decision" TEXT NOT NULL,
+    "DecisionDate" TEXT NOT NULL,
+    "Reason" TEXT NOT NULL,
+    "ApprovedAmount" TEXT NOT NULL,
+    CONSTRAINT "FK_ClaimDecisions_Claims_ClaimId" FOREIGN KEY ("ClaimId") REFERENCES "Claims" ("ClaimId") ON DELETE CASCADE
+)
+
+CREATE TABLE "ClaimDocuments" (
+    "DocumentId" INTEGER NOT NULL CONSTRAINT "PK_ClaimDocuments" PRIMARY KEY AUTOINCREMENT,
+    "ClaimId" INTEGER NOT NULL,
+    "FileName" TEXT NOT NULL,
+    "DocumentType" TEXT NOT NULL,
+    "UploadedDate" TEXT NOT NULL,
+    CONSTRAINT "FK_ClaimDocuments_Claims_ClaimId" FOREIGN KEY ("ClaimId") REFERENCES "Claims" ("ClaimId") ON DELETE CASCADE
+)
+
+CREATE TABLE "ClaimItems" (
+    "ClaimItemId" INTEGER NOT NULL CONSTRAINT "PK_ClaimItems" PRIMARY KEY AUTOINCREMENT,
+    "ClaimId" INTEGER NOT NULL,
+    "Description" TEXT NOT NULL,
+    "Amount" TEXT NOT NULL,
+    "Eligible" INTEGER NOT NULL,
+    CONSTRAINT "FK_ClaimItems_Claims_ClaimId" FOREIGN KEY ("ClaimId") REFERENCES "Claims" ("ClaimId") ON DELETE CASCADE
+)
+
+CREATE TABLE "Claims" (
+    "ClaimId" INTEGER NOT NULL CONSTRAINT "PK_Claims" PRIMARY KEY AUTOINCREMENT,
+    "ClaimNumber" TEXT NOT NULL,
+    "PolicyId" INTEGER NOT NULL,
+    "TreatmentDate" TEXT NOT NULL,
+    "Clinic" TEXT NOT NULL,
+    "Diagnosis" TEXT NOT NULL,
+    "TreatmentDescription" TEXT NOT NULL,
+    "ClaimedAmount" TEXT NOT NULL,
+    "ApprovedAmount" TEXT NOT NULL,
+    "InvoiceNumber" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    "CreatedDate" TEXT NOT NULL,
+    CONSTRAINT "FK_Claims_Policies_PolicyId" FOREIGN KEY ("PolicyId") REFERENCES "Policies" ("PolicyId") ON DELETE CASCADE
+)
+
+CREATE TABLE "Policies" (
+    "PolicyId" INTEGER NOT NULL CONSTRAINT "PK_Policies" PRIMARY KEY AUTOINCREMENT,
+    "PolicyNumber" TEXT NOT NULL,
+    "PetName" TEXT NOT NULL,
+    "StartDate" TEXT NOT NULL,
+    "EndDate" TEXT NOT NULL,
+    "Coverage" TEXT NOT NULL,
+    "AnnualLimit" TEXT NOT NULL,
+    "Deductible" TEXT NOT NULL,
+    "ReimbursementPercentage" TEXT NOT NULL,
+    "Status" TEXT NOT NULL
+, "Breed" TEXT NOT NULL DEFAULT '', "PetType" TEXT NOT NULL DEFAULT '')
