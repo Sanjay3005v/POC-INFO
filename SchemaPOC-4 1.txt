@@ -1,0 +1,56 @@
+CREATE TABLE "Addresses" (
+    "AddressId" INTEGER NOT NULL CONSTRAINT "PK_Addresses" PRIMARY KEY AUTOINCREMENT,
+    "CustomerId" INTEGER NOT NULL,
+    "Line1" TEXT NOT NULL,
+    "City" TEXT NOT NULL,
+    "State" TEXT NOT NULL,
+    "ZipCode" TEXT NOT NULL,
+    CONSTRAINT "FK_Addresses_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("CustomerId") ON DELETE CASCADE
+)
+
+CREATE TABLE "CustomerClaims" (
+    "ClaimId" INTEGER NOT NULL CONSTRAINT "PK_CustomerClaims" PRIMARY KEY AUTOINCREMENT,
+    "ClaimNumber" TEXT NOT NULL,
+    "CustomerId" INTEGER NOT NULL,
+    "PetId" INTEGER NOT NULL,
+    "TreatmentDate" TEXT NOT NULL,
+    "ClaimedAmount" TEXT NOT NULL,
+    "ApprovedAmount" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    CONSTRAINT "FK_CustomerClaims_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("CustomerId") ON DELETE CASCADE,
+    CONSTRAINT "FK_CustomerClaims_Pets_PetId" FOREIGN KEY ("PetId") REFERENCES "Pets" ("PetId") ON DELETE CASCADE
+)
+
+CREATE TABLE "CustomerPolicies" (
+    "PolicyId" INTEGER NOT NULL CONSTRAINT "PK_CustomerPolicies" PRIMARY KEY AUTOINCREMENT,
+    "PolicyNumber" TEXT NOT NULL,
+    "CustomerId" INTEGER NOT NULL,
+    "PetId" INTEGER NOT NULL,
+    "EffectiveDate" TEXT NOT NULL,
+    "ExpiryDate" TEXT NOT NULL,
+    "Premium" TEXT NOT NULL,
+    "Status" TEXT NOT NULL,
+    CONSTRAINT "FK_CustomerPolicies_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("CustomerId") ON DELETE CASCADE,
+    CONSTRAINT "FK_CustomerPolicies_Pets_PetId" FOREIGN KEY ("PetId") REFERENCES "Pets" ("PetId") ON DELETE CASCADE
+)
+
+CREATE TABLE "Customers" (
+    "CustomerId" INTEGER NOT NULL CONSTRAINT "PK_Customers" PRIMARY KEY AUTOINCREMENT,
+    "FirstName" TEXT NOT NULL,
+    "LastName" TEXT NOT NULL,
+    "Email" TEXT NOT NULL,
+    "Phone" TEXT NOT NULL,
+    "CommunicationPreference" TEXT NOT NULL,
+    "IsActive" INTEGER NOT NULL
+)
+
+CREATE TABLE "Pets" (
+    "PetId" INTEGER NOT NULL CONSTRAINT "PK_Pets" PRIMARY KEY AUTOINCREMENT,
+    "CustomerId" INTEGER NOT NULL,
+    "PetName" TEXT NOT NULL,
+    "Species" TEXT NOT NULL,
+    "Breed" TEXT NOT NULL,
+    "DateOfBirth" TEXT NOT NULL,
+    "IsActive" INTEGER NOT NULL,
+    CONSTRAINT "FK_Pets_Customers_CustomerId" FOREIGN KEY ("CustomerId") REFERENCES "Customers" ("CustomerId") ON DELETE CASCADE
+)
